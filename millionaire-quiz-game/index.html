@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Who Wants to Be a Millionaire - Kuis Jutawan Indonesia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <!-- Background Animated Particles & Rays -->
+    <div class="spotlight spotlight-left"></div>
+    <div class="spotlight spotlight-right"></div>
+    <div class="bg-grid"></div>
+
+    <!-- Main Container -->
+    <div class="app-container">
+
+        <!-- Header / Top Bar -->
+        <header class="top-bar">
+            <div class="brand">
+                <span class="game-badge">KUIS TRIVIA</span>
+                <h1 class="logo-title">GAME TRIVIA INTERAKTIF</h1>
+            </div>
+            <div class="header-actions">
+                <button id="btn-audio-toggle" class="icon-btn" title="Suara / Musik (On/Off)">
+                    <span id="audio-icon">🔊</span>
+                </button>
+                <button id="btn-open-settings" class="btn btn-outline" title="Pengaturan Hadiah">
+                    ⚙️ Pengaturan Hadiah
+                </button>
+                <button id="btn-open-editor" class="btn btn-outline" title="Kelola Bank Soal">
+                    📝 Bank Soal Custom
+                </button>
+            </div>
+        </header>
+
+        <!-- Start / Lobby Screen -->
+        <section id="screen-lobby" class="screen active">
+            <div class="lobby-card">
+                <div class="logo-circle">
+                    <div class="inner-shine"></div>
+                    <div class="logo-text">GAME TRIVIA</div>
+                </div>
+                <h2 class="welcome-title">UJI WAWASAN & MENANGKAN HADIAH UTAMA!</h2>
+                <p class="welcome-sub">Jawab 15 pertanyaan secara tepat. Gunakan 4 bantuan (50:50, Poling Penonton, Telepon Teman, Ganti Soal) secara bijak!</p>
+                
+                <div class="lobby-mode-info">
+                    <div class="info-badge">
+                        <span class="label">Mode Hadiah Saat Ini:</span>
+                        <strong id="display-mode-label">Nominal Uang (Rupiah)</strong>
+                    </div>
+                    <div class="info-badge">
+                        <span class="label">Hadiah Maksimum:</span>
+                        <strong id="display-max-prize">Rp 1.000.000.000</strong>
+                    </div>
+                </div>
+
+                <div class="lobby-buttons">
+                    <button id="btn-start-game" class="btn btn-primary btn-glow">
+                        <span class="btn-icon">🎮</span> MULAI PERMAINAN
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Game Arena Screen -->
+        <section id="screen-game" class="screen">
+            <div class="game-layout">
+                
+                <!-- Main Arena Left/Center -->
+                <div class="arena-main">
+
+                    <!-- Ready / Next Question Overlay (Tahap Persiapan & Mundur) -->
+                    <div class="ready-overlay" id="ready-overlay">
+                        <div class="ready-card">
+                            <span class="ready-badge">TAHAP PERSIAPAN</span>
+                            <h2 class="ready-title" id="ready-level-title">SOAL 1 DARI 15</h2>
+                            
+                            <div class="ready-prize-info">
+                                <div class="prize-badge-item">
+                                    <span>Hadiah Ditebak Saat Ini:</span>
+                                    <strong id="ready-current-prize" style="color: var(--accent-gold); font-size: 1.1rem;">Rp 0</strong>
+                                </div>
+                                <div class="prize-badge-item">
+                                    <span>Target Hadiah Soal Ini:</span>
+                                    <strong id="ready-prize-val" style="color: var(--neon-cyan); font-size: 1.1rem;">Rp 500.000</strong>
+                                </div>
+                            </div>
+
+                            <p class="ready-warning-note">⚠️ <em>Catatan: Begitu memilih SIAP, Anda harus menjawab soal ini. Jika salah, hadiah yang didapat adalah Titik Aman terakhir!</em></p>
+
+                            <div class="ready-actions">
+                                <button id="btn-ready-start" class="btn btn-primary btn-glow">
+                                    🚀 SIAP! TAMPILKAN SOAL
+                                </button>
+                                <button id="btn-ready-walk-away" class="btn btn-warning" style="margin-top: 12px; width: 100%;">
+                                    🚪 MUNDUR & BAWA PULANG HADIAH (<span id="ready-walkaway-val">Rp 0</span>)
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Lifelines Bar -->
+                    <div class="lifelines-bar">
+                        <button class="lifeline-btn" id="life-5050" title="Bantuan 50:50 (Hapus 2 Opsi Salah)">
+                            <span class="life-code">50:50</span>
+                            <span class="life-label">50:50</span>
+                        </button>
+                        <button class="lifeline-btn" id="life-audience" title="Ask Audience (Poling Penonton)">
+                            <span class="life-code">👥</span>
+                            <span class="life-label">Penonton</span>
+                        </button>
+                        <button class="lifeline-btn" id="life-phone" title="Phone a Friend (Telepon Teman)">
+                            <span class="life-code">📞</span>
+                            <span class="life-label">Telepon</span>
+                        </button>
+                        <button class="lifeline-btn" id="life-switch" title="Switch Question (Ganti Soal)">
+                            <span class="life-code">🔄</span>
+                            <span class="life-label">Ganti Soal</span>
+                        </button>
+                    </div>
+
+                    <!-- Timer & Current Question Header -->
+                    <div class="question-header">
+                        <div class="question-number-badge">
+                            SOAL <span id="current-q-num">1</span>/15
+                        </div>
+                        <div class="timer-container" id="timer-box">
+                            <svg class="timer-svg" viewBox="0 0 100 100">
+                                <circle class="timer-bg" cx="50" cy="50" r="45"></circle>
+                                <circle class="timer-progress" id="timer-circle" cx="50" cy="50" r="45"></circle>
+                            </svg>
+                            <span class="timer-seconds" id="timer-val">30</span>
+                        </div>
+                        <div class="prize-target-badge">
+                            TARGET: <span id="current-target-val">Rp 500.000</span>
+                        </div>
+                    </div>
+
+                    <!-- Question Display Box -->
+                    <div class="question-box-wrapper">
+                        <div class="hex-box question-box">
+                            <div class="hex-line"></div>
+                            <p class="question-text" id="question-text">Memuat pertanyaan...</p>
+                        </div>
+                    </div>
+
+                    <!-- Answer Options (4 Hexagonal Buttons) -->
+                    <div class="answers-grid">
+                        <button class="hex-box answer-btn" data-opt="0">
+                            <span class="opt-prefix">A:</span>
+                            <span class="opt-text" id="opt-text-0">Pilihan A</span>
+                        </button>
+                        <button class="hex-box answer-btn" data-opt="1">
+                            <span class="opt-prefix">B:</span>
+                            <span class="opt-text" id="opt-text-1">Pilihan B</span>
+                        </button>
+                        <button class="hex-box answer-btn" data-opt="2">
+                            <span class="opt-prefix">C:</span>
+                            <span class="opt-text" id="opt-text-2">Pilihan C</span>
+                        </button>
+                        <button class="hex-box answer-btn" data-opt="3">
+                            <span class="opt-prefix">D:</span>
+                            <span class="opt-text" id="opt-text-3">Pilihan D</span>
+                        </button>
+                    </div>
+
+                    <!-- Action Bar (Confirm Lock) -->
+                    <div class="arena-footer">
+                        <button id="btn-confirm-lock" class="btn btn-primary btn-glow btn-lock-confirm" style="display: none;">
+                            🔒 KUNCI JAWABAN <span id="selected-opt-label">A</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Money / Points Ladder Sidebar -->
+                <aside class="arena-sidebar">
+                    <div class="ladder-card">
+                        <h3 class="ladder-title">TANGGA HADIAH</h3>
+                        <ul class="ladder-list" id="ladder-list">
+                            <!-- Populated via JavaScript dynamically -->
+                        </ul>
+                    </div>
+                </aside>
+
+            </div>
+        </section>
+
+        <!-- Result / Game Over Screen -->
+        <section id="screen-result" class="screen">
+            <div class="result-card">
+                <div class="result-icon" id="result-emoji">🎉</div>
+                <h2 class="result-title" id="result-title">SELAMAT!</h2>
+                <p class="result-subtitle" id="result-desc">Anda berhasil menjawab pertanyaan!</p>
+                
+                <div class="prize-box">
+                    <span class="prize-label">HADIAH YANG DIPEROLEH:</span>
+                    <h1 class="prize-amount" id="final-prize-val">Rp 1.000.000.000</h1>
+                </div>
+
+                <div class="result-actions">
+                    <button id="btn-restart" class="btn btn-primary btn-glow">
+                        🔄 Main Lagi
+                    </button>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MODAL: Pengaturan Hadiah (Poin vs Nominal Uang) -->
+    <div class="modal-backdrop" id="modal-settings">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>⚙️ Pengaturan Hadiah & Mata Uang</h3>
+                <button class="modal-close" id="btn-close-settings">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label for="setting-mode">Mode Hadiah:</label>
+                    <select id="setting-mode" class="form-control">
+                        <option value="money">Nominal Uang (Mata Uang)</option>
+                        <option value="points">Poin / Skor</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="setting-symbol">Simbol / Satuan Hadiah:</label>
+                    <input type="text" id="setting-symbol" class="form-control" value="Rp" placeholder="Contoh: Rp, $, Poin, XP">
+                </div>
+
+                <div class="form-group">
+                    <label>Waktu Per Soal (Detik):</label>
+                    <input type="number" id="setting-timer" class="form-control" value="30" min="10" max="120">
+                </div>
+
+                <h4>Edit Tangga Hadiah (15 Level):</h4>
+                <div class="ladder-editor-list" id="ladder-editor-container">
+                    <!-- Inputs populated dynamically -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-reset-ladder" class="btn btn-outline">Reset Default</button>
+                <button id="btn-save-settings" class="btn btn-primary">Simpan Pengaturan</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Audience Poll Result -->
+    <div class="modal-backdrop" id="modal-audience">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>👥 Hasil Poling Penonton</h3>
+                <button class="modal-close" id="btn-close-audience">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Berikut adalah persentase pilihan jawaban berdasarkan poling studio:</p>
+                <div class="poll-chart-container" id="poll-bars">
+                    <!-- Dynamic Bars -->
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-confirm-audience" class="btn btn-primary">Kembali ke Game</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Phone a Friend Result -->
+    <div class="modal-backdrop" id="modal-phone">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>📞 Telepon Teman</h3>
+                <button class="modal-close" id="btn-close-phone">&times;</button>
+            </div>
+            <div class="modal-body align-center">
+                <div class="friend-avatar">👨‍💼</div>
+                <h4 id="friend-name">Budi (Ahli Wawasan)</h4>
+                <div class="dialog-bubble" id="friend-dialog">
+                    "Halo! Menurut saya, jawaban yang paling tepat adalah..."
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-confirm-phone" class="btn btn-primary">Terima Kasih!</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: Custom Question Bank Editor -->
+    <div class="modal-backdrop" id="modal-editor">
+        <div class="modal-card modal-large">
+            <div class="modal-header">
+                <h3>📝 Bank Soal Custom</h3>
+                <button class="modal-close" id="btn-close-editor">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="editor-tabs">
+                    <button class="tab-btn active" data-tab="tab-list">Daftar Soal</button>
+                    <button class="tab-btn" data-tab="tab-add">Tambah Soal Baru</button>
+                </div>
+
+                <!-- Tab 1: List -->
+                <div id="tab-list" class="tab-content active">
+                    <div class="table-responsive">
+                        <table class="q-table">
+                            <thead>
+                                <tr>
+                                    <th>#</th>
+                                    <th>Level</th>
+                                    <th>Pertanyaan</th>
+                                    <th>Jawaban Benar</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="q-table-body">
+                                <!-- Populated dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tab 2: Form Add/Edit -->
+                <div id="tab-add" class="tab-content">
+                    <form id="form-question">
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label>Tingkat Kesulitan (Level 1 - 15):</label>
+                                <select id="input-q-level" class="form-control">
+                                    <!-- 1 to 15 -->
+                                </select>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Teks Pertanyaan:</label>
+                            <textarea id="input-q-text" class="form-control" rows="3" required placeholder="Tuliskan soal di sini..."></textarea>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label>Pilihan A:</label>
+                                <input type="text" id="input-q-opt0" class="form-control" required placeholder="Opsi A">
+                            </div>
+                            <div class="form-group col-6">
+                                <label>Pilihan B:</label>
+                                <input type="text" id="input-q-opt1" class="form-control" required placeholder="Opsi B">
+                            </div>
+                        </div>
+                        <div class="form-row">
+                            <div class="form-group col-6">
+                                <label>Pilihan C:</label>
+                                <input type="text" id="input-q-opt2" class="form-control" required placeholder="Opsi C">
+                            </div>
+                            <div class="form-group col-6">
+                                <label>Pilihan D:</label>
+                                <input type="text" id="input-q-opt3" class="form-control" required placeholder="Opsi D">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Jawaban yang Benar:</label>
+                            <select id="input-q-correct" class="form-control">
+                                <option value="0">Pilihan A</option>
+                                <option value="1">Pilihan B</option>
+                                <option value="2">Pilihan C</option>
+                                <option value="3">Pilihan D</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">💾 Simpan Soal</button>
+                    </form>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button id="btn-reset-questions" class="btn btn-outline">Kembalikan Soal Default</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Source Files -->
+    <script src="js/questions.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/app.js"></script>
+</body>
+</html>
